@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RISHUP – Meta Ads targeting</title>
+<meta name="claude:search" content="Dark, Apple-style landing page for RISHUP, an agency that runs targeted advertising on Facebook and Instagram through Meta Ads. Visitors switch between Czech, English and Ukrainian, compare three monthly plans and send a short contact request. Resembles a marketing agency or SaaS product page.">
+<style>
+:root{--bg:#000;--bg2:#0b0b0d;--panel:#161618;--line:#2a2a2d;--text:#f5f5f7;--mute:#a1a1a6;--accent:#2997ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.logo{font-weight:700;letter-spacing:.14em;font-size:17px;margin-right:auto}
+nav a.l{font-size:14px;color:var(--mute)}nav a.l:hover{color:var(--text)}
+.lang{display:flex;background:var(--panel);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mute);font:600 12px inherit;font-family:inherit;padding:5px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#3a3a3d;color:var(--text)}
+.btn{display:inline-block;border:0;cursor:pointer;font:500 16px/1 inherit;font-family:inherit;padding:14px 26px;border-radius:999px;background:var(--accent);color:#fff;transition:filter .2s}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:112px 0 120px}
+.hero h1{font-size:clamp(40px,8vw,84px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:0 auto 22px;max-width:18ch}
+.hero p{font-size:clamp(18px,2.4vw,23px);color:var(--mute);max-width:36ch;margin:0 auto 36px;position:relative}
+.hero .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+.micro{color:var(--mute);font-size:14px;margin:22px 0 0}
+.radar{position:relative;width:min(400px,78vw);aspect-ratio:1;margin:72px auto 0;border-radius:50%;overflow:hidden;background:radial-gradient(circle,rgba(41,151,255,.12),rgba(41,151,255,0) 70%);box-shadow:0 0 0 1px var(--line)}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.radar svg *{fill:none;stroke:rgba(41,151,255,.28);stroke-width:1}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(41,151,255,0) 0%,rgba(41,151,255,0) 70%,rgba(41,151,255,.45) 100%);animation:spin 6s linear infinite}
+.blip{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;opacity:.2;animation:ping 6s linear infinite}
+.me{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(41,151,255,.25)}
+.rc{color:var(--mute);font-size:15px;margin:28px auto 0;max-width:36ch}
+.n{display:block;font-size:40px;font-weight:700;color:var(--accent);letter-spacing:-.03em;line-height:1;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.6)}20%{opacity:.5;box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{opacity:.2}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+section{padding:96px 0}
+h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;line-height:1.08;margin:0 0 14px;font-weight:700}
+.lead{color:var(--mute);font-size:19px;max-width:44ch;margin:0 0 56px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.svc div{padding:32px 28px 8px 0}
+.svc h3{font-size:21px;margin:0 0 8px;letter-spacing:-.01em}
+.svc p{margin:0;color:var(--mute);font-size:16px}
+.plans{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--panel);border-radius:24px;padding:36px 30px;display:flex;flex-direction:column}
+.plan.hot{box-shadow:0 0 0 1.5px var(--accent)}
+.plan h3{font-size:22px;margin:0 0 4px}
+.badge{font-size:13px;color:var(--accent);min-height:20px;margin:0 0 8px}
+.price{font-size:48px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.price small{font-size:16px;font-weight:400;color:var(--mute);letter-spacing:0}
+.plan ul{list-style:none;margin:26px 0 30px;padding:0;flex:1}
+.plan li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.plan .btn{text-align:center;background:#2c2c2e}.plan.hot .btn{background:var(--accent)}
+.note{color:var(--mute);font-size:14px;margin-top:22px}
+.form{max-width:620px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px inherit;font-family:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{min-height:110px;resize:vertical}
+.err{color:#ff6961;font-size:14px;min-height:20px;margin:0}
+.ok{display:none;background:var(--panel);border-radius:20px;padding:28px}
+.ok h3{margin:0 0 6px;font-size:22px}.ok p{margin:0;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:13px}
+@media(max-width:820px){.svc,.grid{grid-template-columns:1fr}.svc div{padding-right:0}nav a.l{display:none}section{padding:72px 0}.hero{padding:80px 0 88px}}
+@media(prefers-reduced-motion:reduce){.sweep,.blip{animation:none}.blip{opacity:.8}html{scroll-behavior:auto}}
+html,body{background:#000}body{background:transparent;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 55% at 50% -8%,#2c2c32 0%,rgba(44,44,50,0) 70%),radial-gradient(45% 35% at 95% 65%,rgba(41,151,255,.08),transparent 70%),radial-gradient(40% 30% at 0% 85%,rgba(255,255,255,.04),transparent 70%)}
+h1,h2,h3,p,li,.btn,.c span{overflow-wrap:break-word;hyphens:auto}
+h1,h2{text-wrap:balance}p{text-wrap:pretty}
+.btn{white-space:normal;text-align:center;line-height:1.25}
+.plan,.svc div,.c,.grid>*{min-width:0}
+nav .wrap{gap:16px}.lang{flex:none}.logo{flex:1}
+.hero{isolation:isolate;padding:96px 0 48px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(60% 65% at 50% 28%,#000,transparent);mask-image:radial-gradient(60% 65% at 50% 28%,#000,transparent)}
+.hero h1{font-size:clamp(34px,6.2vw,68px);max-width:16em}
+.hero p{max-width:34em}
+.lead{max-width:40em}
+.dash{max-width:880px;margin:64px auto 0;padding:14px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 120px rgba(41,151,255,.14);text-align:left}
+.bar{display:flex;gap:7px;padding:4px 8px 14px}.bar i{width:10px;height:10px;border-radius:50%;background:#3a3a3d}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.c{background:#101012;border-radius:18px;padding:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.c span{display:block;color:var(--mute);font-size:14px}
+.c b{display:block;font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;margin:8px 0 2px}
+.c em{font-style:normal;color:#30d158;font-size:14px}
+.c.chart{grid-column:1/-1;padding-bottom:10px}
+.c.chart svg{width:100%;height:auto;display:block;margin-top:14px}
+.ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .4s cubic-bezier(.3,.6,.2,1) forwards}
+.ar{opacity:0;animation:fadein 1.4s 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}
+.svc{border-top:0;gap:16px}
+.svc div{background:linear-gradient(180deg,#19191c,#101012);border-radius:24px;padding:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(255,255,255,.05)}
+.plans{background:linear-gradient(180deg,#0e0e10,#000)}
+.plan{background:linear-gradient(180deg,#1b1b1e,#111113);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.05)}
+.plan.hot{background:linear-gradient(180deg,#1b2836,#111317);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1.5px var(--accent)}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+#contact .form{max-width:680px;background:linear-gradient(180deg,#19191c,#101012);border-radius:28px;padding:44px 36px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(255,255,255,.05)}
+@media(max-width:560px){.dg{grid-template-columns:1fr}#contact .form{padding:30px 20px}.svc div{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){.ln{animation:none;stroke-dashoffset:0}.ar{animation:none;opacity:1}}
+.hero{text-align:left}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.ht{min-width:0}
+.hero h1{margin:0 0 22px;max-width:none;font-size:clamp(34px,5.2vw,62px)}
+.hero p{margin:0 0 32px;max-width:30em}
+.hero .row{justify-content:flex-start}
+.row .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.hero .micro{margin:20px 0 0}
+.vis{position:relative;display:grid;place-items:center;min-height:560px}
+.glow{position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(41,151,255,.3),transparent 65%);filter:blur(10px);animation:breathe 6s ease-in-out infinite}
+.phone{position:relative;width:262px;aspect-ratio:9/18.5;border-radius:42px;padding:10px;background:linear-gradient(160deg,#3c3c41,#141416);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.65);animation:tilt 8s ease-in-out infinite}
+.scr{height:100%;border-radius:33px;background:#0b0b0c;overflow:hidden;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:8px;padding:34px 14px 10px;font-size:13px}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2997ff,#bf5af2);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.ph small{margin-left:auto;color:var(--mute);font-size:11px}
+.ad{position:relative;flex:1;margin:0 10px;border-radius:20px;overflow:hidden;background:#12121a;display:flex;align-items:flex-end;padding:18px}
+.ad::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.6))}
+.ad strong{position:relative;z-index:1;font-size:22px;line-height:1.12;letter-spacing:-.02em}
+.blob{position:absolute;border-radius:50%;filter:blur(32px);opacity:.9}
+.b1{width:180px;height:180px;background:#2997ff;left:-40px;top:-30px;animation:d1 7s ease-in-out infinite}
+.b2{width:160px;height:160px;background:#bf5af2;right:-50px;top:70px;animation:d2 9s ease-in-out infinite}
+.b3{width:140px;height:140px;background:#ff375f;left:30px;bottom:-40px;animation:d2 8s ease-in-out infinite reverse}
+.cta{display:flex;justify-content:space-between;margin:10px;padding:12px 14px;border-radius:14px;background:var(--accent);font-size:14px;font-weight:600}
+.cta u{text-decoration:none}
+@keyframes d1{50%{transform:translate(40px,30px)}}@keyframes d2{50%{transform:translate(-40px,-30px)}}
+@keyframes tilt{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-10px)}}
+@keyframes breathe{50%{transform:scale(1.1)}}
+@media(max-width:900px){.hg{grid-template-columns:1fr;gap:48px}.vis{min-height:520px}}
+@media(max-width:560px){.row .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.chip{animation:none;opacity:1}.phone,.blob,.glow{animation:none}}
+.logo{display:flex;align-items:center;gap:10px}.logo img{height:24px;width:auto;display:block}
+.av{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.av img{width:16px;height:auto;display:block}
+.scr{position:relative}
+.scr::before{content:"";position:absolute;top:9px;left:50%;width:72px;height:20px;margin-left:-36px;border-radius:12px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.06);z-index:3}
+.sb{position:absolute;top:0;left:0;right:0;height:38px;display:flex;justify-content:space-between;align-items:center;padding:6px 22px 0 26px;font-size:12px;font-weight:600;z-index:4}
+.si{display:flex;align-items:center;gap:6px}
+.vis{min-height:560px}
+@media(max-width:900px){.vis{min-height:520px}}
+.price{font-size:42px}
+.pd{color:var(--mute);font-size:15px;margin:12px 0 0}
+[hidden]{display:none!important}
+.lk{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;padding:0;text-align:left}.lk:hover{color:var(--text)}
+.lk.fm{justify-self:start;font-size:14px;text-decoration:underline}
+.fl{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:16px}.fc{margin:0}
+footer{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.ck{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(720px,calc(100% - 24px));z-index:50;background:rgba(28,28,32,.9);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-radius:22px;padding:20px 22px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.6);font-size:14px;transform:translateX(-50%);animation:ckin .7s .8s both cubic-bezier(.2,.7,.2,1)}
+@keyframes ckin{from{opacity:0;transform:translate(-50%,24px)}}
+.ck p{margin:0 0 14px}
+.ckp{display:grid;gap:12px;margin-bottom:16px}
+.tg{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--text)}
+.tg input{width:20px;height:20px;padding:0;margin-top:1px;flex:none;accent-color:var(--accent)}
+.tg b{display:block;font-weight:600}.tg small{color:var(--mute);font-size:13px}
+.ckb{display:flex;gap:10px;flex-wrap:wrap}
+.ckb .btn{flex:1 1 140px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.ckb #ckc{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+dialog{border:0;padding:0;color:var(--text);background:#161618;border-radius:24px;width:min(680px,calc(100% - 24px));max-height:min(82vh,760px);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 120px rgba(0,0,0,.7)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(6px)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px 10px}
+.dh h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.dx{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#2c2c2e;color:var(--text);font-size:22px;line-height:1;cursor:pointer}
+.db{overflow:auto;overscroll-behavior:contain;padding:0 28px 28px}
+.db h4{font-size:16px;margin:22px 0 6px}.db p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:560px){.dh{padding:18px 20px 8px}.db{padding:0 20px 22px}.ck{padding:18px}}
+.vis{perspective:1400px}
+.phone{width:262px;aspect-ratio:9/19.3;border-radius:48px;padding:3px;background:linear-gradient(140deg,#b9b9bf,#55555a 22%,#222226 50%,#6b6b71 78%,#a8a8ae);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 50px 80px rgba(0,0,0,.65),0 20px 50px rgba(41,151,255,.14);transform:rotateY(-12deg) rotateX(3deg);animation:fl3 8s ease-in-out infinite}
+.phone::before{content:"";position:absolute;left:-3px;top:118px;width:3px;height:48px;border-radius:2px 0 0 2px;background:linear-gradient(90deg,#3b3b40,#77777d);box-shadow:0 66px 0 #55555a}
+.phone::after{content:"";position:absolute;right:-3px;top:150px;width:3px;height:76px;border-radius:0 2px 2px 0;background:linear-gradient(270deg,#3b3b40,#77777d)}
+.scr{border:7px solid #000;border-radius:42px;background:#0b0b0c}
+.scr::before{top:8px;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:radial-gradient(circle at 80% 50%,#1b2140 0 3px,transparent 4px),#000}
+.scr::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:35px;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 28%,rgba(255,255,255,0) 40%)}
+.ph{padding-top:42px}
+.act{display:flex;gap:14px;padding:8px 14px 0}.act svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.act svg:last-child{margin-left:auto}
+.cap{display:grid;gap:6px;padding:10px 14px 22px}.cap i{height:6px;border-radius:3px;background:#242427}.cap i:first-child{width:78%}.cap i:last-child{width:46%}
+.hi{position:absolute;bottom:6px;left:50%;width:92px;height:4px;margin-left:-46px;border-radius:3px;background:rgba(255,255,255,.85);z-index:4}
+@keyframes fl3{0%,100%{transform:rotateY(-14deg) rotateX(4deg) translateY(0)}50%{transform:rotateY(-8deg) rotateX(2deg) translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.phone{animation:none}}
+.vis{min-height:540px}
+.vis .exn{position:absolute;left:0;right:0;bottom:0;margin:0;max-width:none;text-align:center;font-size:12px;color:#6e6e73}
+@media(prefers-reduced-motion:reduce){.iso,.pn,.chip,.p2 i,.dn,.ln3,.ar3{animation:none}.ar3{opacity:1}.ln3{stroke-dashoffset:0}}
+.pop{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(34,34,38,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.45);font-size:13px;white-space:nowrap;pointer-events:none;animation:popup 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+.pop b{color:#30d158;font-size:15px;font-weight:700}.pop.s b{color:#64d2ff}.pop.f b{color:#ff6482}.pop span{color:var(--mute)}
+@keyframes popup{0%{opacity:0;transform:translateY(16px) scale(.9)}14%{opacity:1;transform:translateY(0) scale(1)}72%{opacity:1}100%{opacity:0;transform:translateY(-36px) scale(1)}}
+.bump{animation:bump .5s ease}
+@keyframes bump{40%{color:#30d158;transform:scale(1.12)}}
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .25s,filter .2s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.1s}
+nav a.l{position:relative}nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--text);transform:scaleX(0);transition:transform .3s}
+.lang button{transition:background .2s,color .2s}.lang button:hover{color:var(--text)}
+.plan,.svc div{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 34px rgba(41,151,255,.5)}
+.btn:hover::after{transform:translateX(130%)}
+.btn.ghost:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 14px 34px rgba(255,255,255,.08)}
+.plan .btn:hover{background:var(--accent)}
+.plan:hover{transform:translateY(-8px)}.svc div:hover{transform:translateY(-6px)}
+nav a.l:hover::after{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.btn,.plan,.svc div{transition:none}.btn:hover,.plan:hover,.svc div:hover{transform:none}.pop{display:none}}
+.glow{background:radial-gradient(circle,rgba(110,76,255,.34),rgba(41,151,255,.12) 45%,transparent 70%)}
+.bump{animation:bump .5s ease}
+@keyframes bump{40%{color:#30d158;transform:scale(1.12)}}
+.glow{background:radial-gradient(circle,rgba(0,170,255,.3),rgba(60,90,255,.12) 45%,transparent 70%)}
+.gv{width:min(100%,500px);height:auto;overflow:visible;filter:drop-shadow(0 20px 40px rgba(0,150,255,.25))}
+.bars{filter:drop-shadow(0 0 10px rgba(40,200,255,.55))}
+.bars polygon{stroke:rgba(160,240,255,.9);stroke-width:1;stroke-linejoin:round}
+.sd{transform-box:fill-box;transform-origin:50% 100%;animation:rise 10s cubic-bezier(.2,.8,.2,1) infinite}
+.tp{animation:lift 10s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes rise{0%{transform:scaleY(.04)}22%,86%{transform:scaleY(1)}100%{transform:scaleY(.04)}}
+@keyframes lift{0%{transform:translateY(calc(var(--h)*.96px))}22%,86%{transform:translateY(0)}100%{transform:translateY(calc(var(--h)*.96px))}}
+.trend{fill:none;stroke:#c9f6ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #5fe0ff);animation:trend 10s ease-in-out infinite}
+@keyframes trend{0%,36%{stroke-dashoffset:1;opacity:1}52%,86%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
+.arr{fill:#c9f6ff;opacity:0;filter:drop-shadow(0 0 6px #5fe0ff);animation:arr 10s ease-in-out infinite}
+@keyframes arr{0%,50%{opacity:0}56%,86%{opacity:1}95%,100%{opacity:0}}
+.tile{animation:tlf 5s ease-in-out infinite}
+@keyframes tlf{50%{transform:translateY(-8px)}}
+.chip{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;padding:14px 20px;border-radius:18px;background:rgba(34,34,38,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.45);white-space:nowrap;animation:cfl 6s ease-in-out infinite}
+.chip small{color:var(--mute);font-size:12px;font-weight:500}
+.chip b{display:inline-block;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1;transform-origin:left}
+.k1{left:-2%;top:6%}.k2{right:-3%;top:36%;animation-delay:-2s}.k3{left:2%;bottom:10%;animation-delay:-4s}
+@keyframes cfl{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.sd,.tp,.trend,.arr,.tile,.chip{animation:none}.trend{stroke-dashoffset:0}.arr{opacity:1}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top" aria-label="RISHUP"><img src="data:image/png;base64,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" alt="" width="29" height="24">RISHUP</a>
+<a class="l" href="#services" data-i="n1"></a><a class="l" href="#plans" data-i="n2"></a><a class="l" href="#contact" data-i="n3"></a>
+<div class="lang" role="group" aria-label="Language"><button data-l="cs">CZ</button><button data-l="en">EN</button><button data-l="uk">UA</button></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hg"><div class="ht">
+<h1 data-i="h1"></h1><p data-i="sub"></p>
+<div class="row"><a class="btn" href="#plans" data-i="c1"></a><a class="btn ghost" href="#contact" data-i="c2"></a></div>
+<p class="micro" data-i="micro"></p>
+</div>
+<div class="vis" aria-hidden="true"><div class="glow"></div>
+<svg class="gv" viewBox="0 0 470 350" aria-hidden="true"><defs><linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#27c8ff" stop-opacity=".95"/><stop offset="1" stop-color="#1457ff" stop-opacity=".9"/></linearGradient><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1a8fe0" stop-opacity=".95"/><stop offset="1" stop-color="#0a2f8f" stop-opacity=".92"/></linearGradient><linearGradient id="gt" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d6fbff"/><stop offset="1" stop-color="#6fdcff"/></linearGradient><linearGradient id="gp" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1b3f9a" stop-opacity=".6"/><stop offset="1" stop-color="#0b1f55" stop-opacity=".85"/></linearGradient></defs><polygon points="26.1,140.5 324.9,313.0 324.9,327.0 26.1,154.5" fill="#0b2a66" stroke="rgba(120,220,255,.5)"/><polygon points="324.9,313.0 428.8,253.0 428.8,267.0 324.9,327.0" fill="#071b45" stroke="rgba(120,220,255,.5)"/><polygon points="130.0,80.5 428.8,253.0 324.9,313.0 26.1,140.5" fill="url(#gp)" stroke="rgba(120,220,255,.6)"/><path d="M169.8 103.5L65.9 163.5M209.7 126.5L105.8 186.5M249.5 149.5L145.6 209.5M289.3 172.5L185.4 232.5M329.2 195.5L225.3 255.5M369.0 218.5L265.1 278.5M408.9 241.5L304.9 301.5M95.4 100.5L394.1 273.0M60.7 120.5L359.5 293.0" stroke="rgba(120,200,255,.22)" fill="none"/><g class="bars"><g class="sd" style="animation-delay:0.00s"><polygon points="63.3,137.0 92.8,154.0 92.8,120.0 63.3,103.0" fill="url(#gl)"/><polygon points="92.8,154.0 153.4,119.0 153.4,85.0 92.8,120.0" fill="url(#gr)"/></g><g class="tp" style="--h:34;animation-delay:0.00s"><polygon points="123.9,68.0 153.4,85.0 92.8,120.0 63.3,103.0" fill="url(#gt)"/></g><g class="sd" style="animation-delay:0.18s"><polygon points="103.2,160.0 132.6,177.0 132.6,125.0 103.2,108.0" fill="url(#gl)"/><polygon points="132.6,177.0 193.2,142.0 193.2,90.0 132.6,125.0" fill="url(#gr)"/></g><g class="tp" style="--h:52;animation-delay:0.18s"><polygon points="163.8,73.0 193.2,90.0 132.6,125.0 103.2,108.0" fill="url(#gt)"/></g><g class="sd" style="animation-delay:0.36s"><polygon points="143.0,183.0 172.4,200.0 172.4,154.0 143.0,137.0" fill="url(#gl)"/><polygon points="172.4,200.0 233.1,165.0 233.1,119.0 172.4,154.0" fill="url(#gr)"/></g><g class="tp" style="--h:46;animation-delay:0.36s"><polygon points="203.6,102.0 233.1,119.0 172.4,154.0 143.0,137.0" fill="url(#gt)"/></g><g class="sd" style="animation-delay:0.54s"><polygon points="182.8,206.0 212.3,223.0 212.3,143.0 182.8,126.0" fill="url(#gl)"/><polygon points="212.3,223.0 272.9,188.0 272.9,108.0 212.3,143.0" fill="url(#gr)"/></g><g class="tp" style="--h:80;animation-delay:0.54s"><polygon points="243.4,91.0 272.9,108.0 212.3,143.0 182.8,126.0" fill="url(#gt)"/></g><g class="sd" style="animation-delay:0.72s"><polygon points="222.7,229.0 252.1,246.0 252.1,142.0 222.7,125.0" fill="url(#gl)"/><polygon points="252.1,246.0 312.7,211.0 312.7,107.0 252.1,142.0" fill="url(#gr)"/></g><g class="tp" style="--h:104;animation-delay:0.72s"><polygon points="283.3,90.0 312.7,107.0 252.1,142.0 222.7,125.0" fill="url(#gt)"/></g><g class="sd" style="animation-delay:0.90s"><polygon points="262.5,252.0 291.9,269.0 291.9,137.0 262.5,120.0" fill="url(#gl)"/><polygon points="291.9,269.0 352.6,234.0 352.6,102.0 291.9,137.0" fill="url(#gr)"/></g><g class="tp" style="--h:132;animation-delay:0.90s"><polygon points="323.1,85.0 352.6,102.0 291.9,137.0 262.5,120.0" fill="url(#gt)"/></g><g class="sd" style="animation-delay:1.08s"><polygon points="302.3,275.0 331.8,292.0 331.8,122.0 302.3,105.0" fill="url(#gl)"/><polygon points="331.8,292.0 392.4,257.0 392.4,87.0 331.8,122.0" fill="url(#gr)"/></g><g class="tp" style="--h:170;animation-delay:1.08s"><polygon points="363.0,70.0 392.4,87.0 331.8,122.0 302.3,105.0" fill="url(#gt)"/></g></g><path class="trend" pathLength="1" d="M108.3 78.0L148.2 83.0L188.0 112.0L227.9 101.0L267.7 100.0L307.5 95.0L347.4 80.0"/><polygon class="arr" points="357.7,76.1 347.0,87.6 342.1,74.5"/><g class="tile" style="animation-delay:0s"><rect x="30" y="22" width="46" height="46" rx="13" fill="rgba(30,60,130,.55)" stroke="rgba(140,210,255,.55)"/><g transform="translate(41 33)" fill="none" stroke="#bff3ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 12h.01"/></g></g><g class="tile" style="animation-delay:-1.5s"><rect x="160" y="6" width="46" height="46" rx="13" fill="rgba(30,60,130,.55)" stroke="rgba(140,210,255,.55)"/><g transform="translate(171 17)" fill="none" stroke="#bff3ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18V12M12 18V6M18 18V10"/></g></g><g class="tile" style="animation-delay:-3s"><rect x="408" y="96" width="46" height="46" rx="13" fill="rgba(30,60,130,.55)" stroke="rgba(140,210,255,.55)"/><g transform="translate(419 107)" fill="none" stroke="#bff3ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></g></g></svg>
+</div>
+</div></header>
+
+<section id="services"><div class="wrap">
+<h2 data-i="s_h"></h2><p class="lead" data-i="s_p"></p>
+<div class="svc">
+<div><h3 data-i="s1t"></h3><p data-i="s1d"></p></div>
+<div><h3 data-i="s2t"></h3><p data-i="s2d"></p></div>
+<div><h3 data-i="s3t"></h3><p data-i="s3d"></p></div>
+</div></div></section>
+
+<section id="process"><div class="wrap">
+<h2 data-i="w_h"></h2><p class="lead" data-i="w_p"></p>
+<div class="svc">
+<div><b class="n">1</b><h3 data-i="w1t"></h3><p data-i="w1d"></p></div>
+<div><b class="n">2</b><h3 data-i="w2t"></h3><p data-i="w2d"></p></div>
+<div><b class="n">3</b><h3 data-i="w3t"></h3><p data-i="w3d"></p></div>
+</div></div></section>
+
+<section class="plans" id="plans"><div class="wrap">
+<h2 data-i="p_h"></h2><p class="lead" data-i="p_p"></p>
+<div class="grid">
+<div class="plan"><h3>Start</h3><p class="badge"></p><div class="price">2&nbsp;990&nbsp;Kč<small data-i="mo"></small></div><p class="pd" data-i="pd1"></p><ul><li data-i="a1"></li><li data-i="a2"></li><li data-i="a3"></li><li data-i="a4"></li><li data-i="a5"></li><li data-i="a6"></li></ul><button class="btn" data-plan="Start" data-i="choose"></button></div>
+<div class="plan hot"><h3>Growth</h3><p class="badge" data-i="pop"></p><div class="price">4&nbsp;490&nbsp;Kč<small data-i="mo"></small></div><p class="pd" data-i="pd2"></p><ul><li data-i="b1"></li><li data-i="b2"></li><li data-i="b3"></li><li data-i="b4"></li><li data-i="b5"></li><li data-i="b6"></li><li data-i="b7"></li><li data-i="b8"></li></ul><button class="btn" data-plan="Growth" data-i="choose"></button></div>
+<div class="plan"><h3>Premium</h3><p class="badge"></p><div class="price">6&nbsp;990&nbsp;Kč<small data-i="mo"></small></div><p class="pd" data-i="pd3"></p><ul><li data-i="c_1"></li><li data-i="c_2"></li><li data-i="c_3"></li><li data-i="c_4"></li><li data-i="c_5"></li><li data-i="c_6"></li><li data-i="c_7"></li><li data-i="c_8"></li><li data-i="c_9"></li></ul><button class="btn" data-plan="Premium" data-i="choose"></button></div>
+</div>
+<p class="note" data-i="note"></p>
+</div></section>
+
+<section id="contact"><div class="wrap form">
+<h2 data-i="f_h"></h2><p class="lead" data-i="f_p"></p>
+<form id="f" novalidate>
+<label><span data-i="f1"></span><input name="name" autocomplete="name" required></label>
+<label><span data-i="f2"></span><input name="email" type="email" autocomplete="email" required></label>
+<label><span data-i="f3"></span><select name="plan" id="plan"><option>Start</option><option>Growth</option><option>Premium</option></select></label>
+<label><span data-i="f4"></span><textarea name="msg"></textarea></label>
+<label class="chk"><input type="checkbox" name="ok" required><span data-i="f5"></span></label>
+<button type="button" class="lk fm" data-d="priv" data-i="f_priv"></button>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit" data-i="send"></button>
+</form>
+<div class="ok" id="ok" role="status"><h3 data-i="t_h"></h3><p data-i="t_p"></p></div>
+</div></section>
+
+<footer><div class="wrap">
+<div class="fl"><button class="lk" data-d="priv" data-i="f_priv"></button><button class="lk" data-d="cook" data-i="f_cook"></button><button class="lk" data-d="terms" data-i="f_terms"></button><button class="lk" data-d="legal" data-i="f_legal"></button><button class="lk" id="cks" data-i="f_set"></button></div>
+<p class="fc">© 2026 RISHUP. <span id="fco"></span></p>
+</div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button class="dx" id="dx" aria-label="Close">×</button></div><div class="db" id="db" data-lenis-prevent></div></dialog>
+<div class="ck" id="ck" role="region" aria-label="Cookies" hidden>
+<p data-i="ck_t"></p>
+<div class="ckp" id="ckp" hidden>
+<label class="tg"><input type="checkbox" checked disabled><span><b data-i="ck_n"></b><small data-i="ck_nd"></small></span></label>
+<label class="tg"><input type="checkbox" id="ckA"><span><b data-i="ck_an"></b><small data-i="ck_and"></small></span></label>
+<label class="tg"><input type="checkbox" id="ckM"><span><b data-i="ck_mk"></b><small data-i="ck_mkd"></small></span></label>
+</div>
+<div class="ckb"><button class="btn" id="ckr" data-i="ck_rej"></button><button class="btn" id="ckc" data-i="ck_cus"></button><button class="btn" id="cka" data-i="ck_acc"></button></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<script>
+var T={
+en:{n1:"Services",n2:"Plans",n3:"Contact",h1:"Stop paying for clicks that never buy.",sub:"We build Meta Ads campaigns that reach people ready to buy from you, and show you what every euro brought back. Facebook and Instagram, one team.",micro:"Free 20-minute review of your current ads. No obligation.",d_t:"Leads per day",d1:"Cost per lead",d2:"Leads this week",d3:"Return on ad spend",v_s:"Sponsored",m3:"Conversions",m4:"Sales this week",pl:"New lead",ps:"Sale",cl:"Leads",cb:"Sales",cf:"Followers",pf:"Followers",am_t:"Campaigns",rch:"Reach",c1n:"New customers",c2n:"Lookalike audiences",c3n:"Retargeting",sta:"Active",stl:"Learning",stp:"Paused",ex:"Illustrative example",v_t:"Your next customer is scrolling right now.",v_c:"Learn more",v1:"New lead · Prague",v2:"Purchase · €129",v3:"Cost per lead −38%",w_h:"How it works",w_p:"From first call to steady results in three steps.",w1t:"Free review",w1d:"We look at your ads, website and goals, and tell you honestly what to fix.",w2t:"Launch in a week",w2d:"We set up tracking, audiences and creatives, then start your first campaign.",w3t:"Weekly improvement",w3d:"We cut what doesn’t sell, scale what does, and report every result in plain language.",c1:"See plans",c2:"Get in touch",
+s_h:"What we do",s_p:"One team handles your campaigns from the first audience to the final report.",
+s1t:"Audience targeting",s1d:"We build audiences by location, interests and behaviour, then test them against your real sales.",
+s2t:"Creative and copy",s2d:"Ad visuals and texts made for each placement, tested against each other.",
+s3t:"Tracking and reports",s3d:"Pixel and conversion setup, plus clear reports on what you paid and what you got.",
+p_h:"Plans",p_p:"Fixed monthly fee. No long-term contract.",mo:" / month",choose:"Choose plan",pd1:"For small businesses and first ad campaigns",a1:"Up to 2 ad campaigns",a2:"Audience setup",a3:"Up to 2 ad creatives",a4:"Optimisation once a week",a5:"Basic results analysis",a6:"Monthly report",pop:"My recommended plan",pd2:"For businesses that want a steady flow of leads",b1:"Up to 4 ad campaigns",b2:"Audience and competitor analysis",b3:"Up to 4 ad creatives",b4:"A/B testing",b5:"Weekly optimisation",b6:"CPC, CTR and CPL analysis",b7:"Detailed monthly report",b8:"One consultation a month",pd3:"For companies ready to scale their advertising faster",c_1:"Up to 6 ad campaigns",c_2:"Custom advertising strategy",c_3:"Up to 6 ad creatives",c_4:"Advanced A/B testing",c_5:"Regular optimisation",c_6:"Conversion and lead cost analysis",c_7:"Weekly results monitoring",c_8:"Detailed report with recommendations",c_9:"Priority communication",
+
+
+
+note:"Prices exclude your ad budget, which you pay directly to Meta.",
+f_h:"Tell us about your project",f_p:"Send a short request. We reply within one business day.",f1:"Name",f2:"Email",f3:"Plan",f4:"Message (optional)",f5:"I agree to be contacted about my request and to the processing of my data for this purpose.",send:"Send request",
+e1:"Enter your name.",e2:"Enter a valid email.",e3:"Please confirm your consent to continue.",t_h:"Request ready",t_p:"Your email app opened with the request. Send it and we will reply within one business day.",sub_m:"New request from"},
+cs:{n1:"Služby",n2:"Tarify",n3:"Kontakt",h1:"Přestaňte platit za kliknutí, která nenakupují.",sub:"Stavíme kampaně v Meta Ads, které oslovují lidi připravené u vás nakoupit, a ukážeme vám, co přineslo každé euro. Facebook a Instagram, jeden tým.",micro:"Bezplatný 20minutový rozbor vaší současné reklamy. Bez závazků.",d_t:"Leadů za den",d1:"Cena za lead",d2:"Leadů tento týden",d3:"Návratnost reklamy",v_s:"Sponzorováno",m3:"Konverze",m4:"Tržby tento týden",pl:"Nový lead",ps:"Prodej",cl:"Leady",cb:"Prodeje",cf:"Sledující",pf:"Sledující",am_t:"Kampaně",rch:"Dosah",c1n:"Noví zákazníci",c2n:"Podobná publika",c3n:"Retargeting",sta:"Aktivní",stl:"Učení",stp:"Pozastaveno",ex:"Ilustrativní ukázka",v_t:"Váš další zákazník právě scrolluje.",v_c:"Zjistit více",v1:"Nový lead · Praha",v2:"Nákup · 129 €",v3:"Cena za lead −38 %",w_h:"Jak to funguje",w_p:"Od prvního hovoru ke stabilním výsledkům ve třech krocích.",w1t:"Bezplatný rozbor",w1d:"Projdeme vaši reklamu, web a cíle a upřímně řekneme, co opravit.",w2t:"Spuštění do týdne",w2d:"Nastavíme měření, publika a kreativy a spustíme první kampaň.",w3t:"Týdenní zlepšování",w3d:"Vypínáme, co neprodává, posilujeme, co funguje, a každý výsledek popíšeme srozumitelně.",c1:"Zobrazit tarify",c2:"Kontaktovat nás",
+s_h:"Co děláme",s_p:"Jeden tým se stará o vaše kampaně od prvního publika po závěrečný report.",
+s1t:"Cílení na publikum",s1d:"Sestavíme publika podle lokality, zájmů a chování a otestujeme je na vašich skutečných prodejích.",
+s2t:"Kreativa a texty",s2d:"Vizuály a texty reklam pro každé umístění, testované proti sobě.",
+s3t:"Měření a reporty",s3d:"Nastavení pixelu a konverzí a přehledné reporty o tom, kolik jste zaplatili a co jste získali.",
+p_h:"Tarify",p_p:"Pevná měsíční cena. Bez dlouhodobé smlouvy.",mo:" / měsíc",choose:"Vybrat tarif",pd1:"Pro malé firmy a první reklamní kampaně",a1:"Až 2 reklamní kampaně",a2:"Nastavení publik",a3:"Až 2 reklamní kreativy",a4:"Optimalizace jednou týdně",a5:"Základní analýza výsledků",a6:"Měsíční report",pop:"Můj doporučený balíček",pd2:"Pro firmy, které chtějí stabilně získávat poptávky",b1:"Až 4 reklamní kampaně",b2:"Analýza publik a konkurence",b3:"Až 4 reklamní kreativy",b4:"A/B testování",b5:"Týdenní optimalizace",b6:"Analýza CPC, CTR a CPL",b7:"Podrobný měsíční report",b8:"Konzultace jednou měsíčně",pd3:"Pro firmy, které chtějí reklamu rychleji škálovat",c_1:"Až 6 reklamních kampaní",c_2:"Individuální reklamní strategie",c_3:"Až 6 reklamních kreativ",c_4:"Rozšířené A/B testování",c_5:"Pravidelná optimalizace",c_6:"Analýza konverzí a ceny leadů",c_7:"Týdenní monitoring výsledků",c_8:"Podrobný report s doporučeními",c_9:"Prioritní komunikace",
+
+
+
+note:"Ceny nezahrnují reklamní rozpočet, který platíte přímo společnosti Meta.",
+f_h:"Řekněte nám o svém projektu",f_p:"Pošlete krátkou poptávku. Odpovíme do jednoho pracovního dne.",f1:"Jméno",f2:"E-mail",f3:"Tarif",f4:"Zpráva (nepovinné)",f5:"Souhlasím s tím, že mě budete kontaktovat ohledně poptávky, a se zpracováním údajů k tomuto účelu.",send:"Odeslat poptávku",
+e1:"Zadejte jméno.",e2:"Zadejte platný e-mail.",e3:"Pro pokračování potvrďte souhlas.",t_h:"Poptávka je připravena",t_p:"Otevřela se vaše e-mailová aplikace s poptávkou. Odešlete ji a odpovíme do jednoho pracovního dne.",sub_m:"Nová poptávka od"},
+uk:{n1:"Послуги",n2:"Плани",n3:"Контакти",h1:"Годі платити за кліки, які нічого не купують.",sub:"Ми будуємо кампанії в Meta Ads, що доходять до людей, готових купувати у вас, і показуємо, що принесло кожне євро. Facebook та Instagram, одна команда.",micro:"Безкоштовний 20-хвилинний розбір вашої поточної реклами. Без зобов’язань.",d_t:"Ліди за день",d1:"Ціна ліда",d2:"Ліди цього тижня",d3:"Окупність реклами",v_s:"Реклама",m3:"Конверсії",m4:"Продажі цього тижня",pl:"Новий лід",ps:"Продаж",cl:"Ліди",cb:"Продажі",cf:"Підписники",pf:"Підписники",am_t:"Кампанії",rch:"Охоплення",c1n:"Нові клієнти",c2n:"Схожі аудиторії",c3n:"Ретаргетинг",sta:"Активна",stl:"Навчання",stp:"Пауза",ex:"Ілюстративний приклад",v_t:"Ваш наступний клієнт скролить просто зараз.",v_c:"Дізнатися більше",v1:"Новий лід · Прага",v2:"Покупка · €129",v3:"Ціна ліда −38%",w_h:"Як це працює",w_p:"Від першого дзвінка до стабільного результату за три кроки.",w1t:"Безкоштовний розбір",w1d:"Дивимося вашу рекламу, сайт і цілі та чесно кажемо, що виправити.",w2t:"Запуск за тиждень",w2d:"Налаштовуємо трекінг, аудиторії та креативи й запускаємо першу кампанію.",w3t:"Щотижневе покращення",w3d:"Вимикаємо те, що не продає, масштабуємо те, що працює, і описуємо кожен результат простими словами.",c1:"Дивитися плани",c2:"Зв’язатися",
+s_h:"Що ми робимо",s_p:"Одна команда веде ваші кампанії від першої аудиторії до фінального звіту.",
+s1t:"Таргетинг на аудиторію",s1d:"Збираємо аудиторії за локацією, інтересами та поведінкою й перевіряємо їх на ваших реальних продажах.",
+s2t:"Креатив і тексти",s2d:"Візуали й тексти оголошень для кожного плейсменту, які тестуємо між собою.",
+s3t:"Трекінг і звіти",s3d:"Налаштування пікселя й конверсій та зрозумілі звіти про витрати й результат.",
+p_h:"Плани",p_p:"Фіксована щомісячна плата. Без довгого контракту.",mo:" / місяць",choose:"Обрати план",pd1:"Для малого бізнесу та перших рекламних кампаній",a1:"До 2 рекламних кампаній",a2:"Налаштування аудиторій",a3:"До 2 рекламних креативів",a4:"Оптимізація раз на тиждень",a5:"Базовий аналіз результатів",a6:"Місячний звіт",pop:"Мій рекомендований пакет",pd2:"Для бізнесу, який хоче стабільно отримувати заявки",b1:"До 4 рекламних кампаній",b2:"Аналіз аудиторій і конкурентів",b3:"До 4 рекламних креативів",b4:"A/B-тестування",b5:"Щотижнева оптимізація",b6:"Аналіз CPC, CTR, CPL",b7:"Детальний місячний звіт",b8:"Консультація раз на місяць",pd3:"Для компаній, які хочуть активніше масштабувати рекламу",c_1:"До 6 рекламних кампаній",c_2:"Індивідуальна рекламна стратегія",c_3:"До 6 рекламних креативів",c_4:"Розширене A/B-тестування",c_5:"Регулярна оптимізація",c_6:"Аналіз конверсій і вартості лідів",c_7:"Щотижневий моніторинг результатів",c_8:"Детальний звіт із рекомендаціями",c_9:"Пріоритетна комунікація",
+
+
+
+note:"Ціни не включають рекламний бюджет, який ви сплачуєте напряму Meta.",
+f_h:"Розкажіть про свій проєкт",f_p:"Надішліть коротку заявку. Відповімо протягом одного робочого дня.",f1:"Ім’я",f2:"Email",f3:"План",f4:"Повідомлення (необов’язково)",f5:"Погоджуюся, щоб зі мною зв’язалися щодо заявки, та на обробку даних для цієї мети.",send:"Надіслати заявку",
+e1:"Вкажіть ім’я.",e2:"Вкажіть коректний email.",e3:"Підтвердьте згоду, щоб продовжити.",t_h:"Заявка готова",t_p:"Відкрився ваш поштовий застосунок із заявкою. Надішліть її, і ми відповімо протягом одного робочого дня.",sub_m:"Нова заявка від"}
+};
+var L="en",TO="hello@rishup.com",lenis=null;
+if(window.Lenis&&!matchMedia("(prefers-reduced-motion:reduce)").matches){lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))}});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}
+function go(el){lenis?lenis.scrollTo(el,{offset:-64}):el.scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();go(t)}})});
+function setLang(l){L=l;var d=T[l];document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=d[e.dataset.i]});
+document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+try{localStorage.removeItem("rishup-lang")}catch(e){}
+setLang("cs");
+document.querySelectorAll("[data-plan]").forEach(function(b){b.onclick=function(){document.getElementById("plan").value=b.dataset.plan;go(document.getElementById("contact"));setTimeout(function(){document.querySelector("[name=name]").focus({preventScroll:true})},500)}});
+document.getElementById("f").onsubmit=function(ev){ev.preventDefault();var f=ev.target,d=T[L],er=document.getElementById("err"),m="";
+if(!f.name.value.trim())m=d.e1;else if(!/^\S+@\S+\.\S+$/.test(f.email.value))m=d.e2;else if(!f.ok.checked)m=d.e3;
+er.textContent=m;if(m)return;
+var body=f.name.value+" <"+f.email.value+">\nPlan: "+f.plan.value+"\n\n"+f.msg.value;
+window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("RISHUP: "+d.sub_m+" "+f.name.value)+"&body="+encodeURIComponent(body);
+f.style.display="none";document.getElementById("ok").style.display="block"};
+function tick(){var d=new Date(),e=document.getElementById("clk");if(e)e.textContent=d.getHours()+":"+("0"+d.getMinutes()).slice(-2)}tick();setInterval(tick,30000);
+</script>
+<script>
+var CO={n:"[company name]",id:"[IČO]",vat:"[VAT no.]",a:"[registered address]",reg:"[register entry]",e:"hello@rishup.com"};
+var X={
+en:{ck_t:"We use only the storage this site needs to work, such as remembering this choice. Analytics and marketing cookies stay off unless you accept them.",ck_rej:"Reject all",ck_acc:"Accept all",ck_cus:"Customise",ck_save:"Save choice",ck_n:"Necessary",ck_nd:"Your cookie choice. Always on.",ck_an:"Analytics",ck_and:"Help us understand how the site is used. Not used yet.",ck_mk:"Marketing",ck_mkd:"Ad measurement, such as Meta Pixel. Not used yet.",f_priv:"Privacy Policy",f_cook:"Cookie Policy",f_terms:"Terms of Service",f_legal:"Legal notice",f_set:"Cookie settings"},
+cs:{ck_t:"Používáme jen úložiště nutné pro chod webu, například zapamatování této volby. Analytické a marketingové cookies zůstanou vypnuté, dokud je nepřijmete.",ck_rej:"Odmítnout vše",ck_acc:"Přijmout vše",ck_cus:"Nastavit",ck_save:"Uložit volbu",ck_n:"Nezbytné",ck_nd:"Vaše volba cookies. Vždy zapnuto.",ck_an:"Analytické",ck_and:"Pomáhají nám pochopit, jak se web používá. Zatím se nepoužívají.",ck_mk:"Marketingové",ck_mkd:"Měření reklamy, např. Meta Pixel. Zatím se nepoužívá.",f_priv:"Zásady ochrany osobních údajů",f_cook:"Zásady cookies",f_terms:"Obchodní podmínky",f_legal:"Právní informace",f_set:"Nastavení cookies"},
+uk:{ck_t:"Ми використовуємо лише сховище, потрібне для роботи сайту, наприклад щоб запам’ятати цей вибір. Аналітичні та маркетингові cookies вимкнені, доки ви їх не приймете.",ck_rej:"Відхилити все",ck_acc:"Прийняти все",ck_cus:"Налаштувати",ck_save:"Зберегти вибір",ck_n:"Необхідні",ck_nd:"Ваш вибір cookies. Завжди увімкнено.",ck_an:"Аналітичні",ck_and:"Допомагають зрозуміти, як використовується сайт. Поки не використовуються.",ck_mk:"Маркетингові",ck_mkd:"Вимірювання реклами, наприклад Meta Pixel. Поки не використовується.",f_priv:"Політика конфіденційності",f_cook:"Політика cookies",f_terms:"Умови надання послуг",f_legal:"Правова інформація",f_set:"Налаштування cookies"}};
+for(var l in X)for(var k in X[l])T[l][k]=X[l][k];
+var D={
+en:{
+priv:{t:"Privacy Policy",b:[["Controller","{n}, IČO {id}, {a} (“RISHUP”), is the controller of your personal data. Contact: {e}."],["Data we process","Your name, email and the message from the contact form, and the plan you choose."],["Purpose and legal basis","To answer your request. Legal basis: your consent (Art. 6(1)(a) GDPR) and steps taken at your request before a contract (Art. 6(1)(b))."],["Retention","Up to 12 months after our last contact. If a contract follows, we keep data as long as the law requires, for example for accounting."],["Recipients","Our email and hosting providers, acting as processors. We do not sell your data. We transfer it outside the EEA only with safeguards such as standard contractual clauses."],["Your rights","You can ask for access, correction, erasure, restriction, portability, and object to processing. You can withdraw consent at any time at {e}. You can complain to the Czech Office for Personal Data Protection (uoou.gov.cz)."]]},
+cook:{t:"Cookie Policy",b:[["What cookies are","Cookies are small files, or similar entries in your browser storage, that a website saves on your device."],["What we store now","rishup-consent remembers your cookie choice. It is necessary for the site to work as you set it, so it does not need consent. Your language choice is not stored."],["Analytics and marketing","We do not use analytics or marketing cookies at the moment. If we add tools such as Meta Pixel or Google Analytics, they will load only after you accept them. This follows § 89(3) of Czech Act No. 127/2005 Coll. and the GDPR."],["Your choice","Change or withdraw your choice at any time with “Cookie settings” in the footer, or delete cookies in your browser settings."]]},
+terms:{t:"Terms of Service",b:[["Scope","These terms apply to this website and to the advertising management services (“Services”) provided by {n}."],["Services","We set up, run and optimise advertising campaigns in Meta Ads (Facebook and Instagram). The scope depends on the plan you choose: Start, Growth or Premium."],["Prices and payment","Prices are monthly, in Czech crowns (Kč). VAT is added where applicable. The advertising budget is not included: you pay it directly to Meta."],["Contract","A contract is concluded when we confirm your request in writing. The notice period for ending the cooperation is set in the contract."],["No guarantee of results","We do not guarantee specific results such as sales, leads or costs. They depend on your offer, market, budget and Meta’s rules, which can change."],["Your part","You give us access, materials and accurate information, and you follow Meta’s advertising policies and applicable law."],["Meta’s decisions","Meta may reject ads or restrict accounts under its own rules. We are not responsible for those decisions, but we help you resolve them."],["Complaints and disputes","Send complaints to {e}. We reply within 30 days. Consumers keep their statutory rights and can use out-of-court resolution through the Czech Trade Inspection Authority (coi.gov.cz). Czech law applies."]]},
+legal:{t:"Legal notice",b:[["Provider","{n}"],["Company ID (IČO)","{id}"],["VAT no.","{vat}"],["Registered office","{a}"],["Register entry","{reg}"],["Email","{e}"]]}},
+cs:{
+priv:{t:"Zásady ochrany osobních údajů",b:[["Správce","Správcem vašich osobních údajů je {n}, IČO {id}, se sídlem {a} („RISHUP“). Kontakt: {e}."],["Jaké údaje zpracováváme","Jméno, e-mail a zprávu z kontaktního formuláře a vámi zvolený tarif."],["Účel a právní základ","Vyřízení vaší poptávky. Právním základem je váš souhlas (čl. 6 odst. 1 písm. a) GDPR) a kroky přijaté na vaši žádost před uzavřením smlouvy (čl. 6 odst. 1 písm. b))."],["Doba uložení","Nejdéle 12 měsíců od posledního kontaktu. Pokud dojde k uzavření smlouvy, uchováváme údaje po dobu, kterou vyžadují právní předpisy, například pro účetnictví."],["Příjemci","Poskytovatelé e-mailu a hostingu jako zpracovatelé. Údaje neprodáváme. Do zemí mimo EHP je předáváme jen s vhodnými zárukami, například standardními smluvními doložkami."],["Vaše práva","Máte právo na přístup, opravu, výmaz, omezení zpracování a přenositelnost a můžete vznést námitku. Souhlas můžete kdykoli odvolat na {e}. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (uoou.gov.cz)."]]},
+cook:{t:"Zásady cookies",b:[["Co jsou cookies","Cookies jsou malé soubory nebo podobné záznamy v úložišti prohlížeče, které web ukládá do vašeho zařízení."],["Co ukládáme nyní","rishup-consent si pamatuje vaši volbu cookies. Je nezbytné pro fungování webu podle vašeho nastavení, proto nevyžaduje souhlas. Zvolený jazyk si neukládáme."],["Analytika a marketing","V tuto chvíli nepoužíváme analytické ani marketingové cookies. Pokud přidáme nástroje jako Meta Pixel nebo Google Analytics, načtou se až po vašem souhlasu. Postupujeme podle § 89 odst. 3 zákona č. 127/2005 Sb. a GDPR."],["Vaše volba","Volbu můžete kdykoli změnit nebo odvolat přes „Nastavení cookies“ v patičce, případně smazat cookies v nastavení prohlížeče."]]},
+terms:{t:"Obchodní podmínky",b:[["Rozsah","Tyto podmínky se vztahují na tento web a na služby správy reklamy („Služby“) poskytované společností {n}."],["Služby","Nastavujeme, vedeme a optimalizujeme reklamní kampaně v Meta Ads (Facebook a Instagram). Rozsah závisí na zvoleném tarifu: Start, Growth nebo Premium."],["Ceny a platba","Ceny jsou měsíční, v českých korunách (Kč). V případě potřeby se přičítá DPH. Reklamní rozpočet není zahrnut: hradíte jej přímo společnosti Meta."],["Smlouva","Smlouva vzniká naším písemným potvrzením vaší poptávky. Výpovědní lhůta je stanovena ve smlouvě."],["Bez záruky výsledků","Nezaručujeme konkrétní výsledky, například tržby, leady nebo náklady. Závisí na vaší nabídce, trhu, rozpočtu a pravidlech Mety, která se mohou měnit."],["Vaše součinnost","Poskytnete nám přístupy, podklady a pravdivé informace a dodržujete reklamní zásady Mety a platné právo."],["Rozhodnutí Mety","Meta může reklamy zamítnout nebo omezit účty podle vlastních pravidel. Za tato rozhodnutí neneseme odpovědnost, ale pomůžeme vám je řešit."],["Reklamace a spory","Reklamace zasílejte na {e}. Odpovíme do 30 dnů. Spotřebitelé zachovávají zákonná práva a mohou využít mimosoudní řešení sporů u České obchodní inspekce (coi.gov.cz). Použije se české právo."]]},
+legal:{t:"Právní informace",b:[["Provozovatel","{n}"],["IČO","{id}"],["DIČ","{vat}"],["Sídlo","{a}"],["Zápis v rejstříku","{reg}"],["E-mail","{e}"]]}},
+uk:{
+priv:{t:"Політика конфіденційності",b:[["Контролер","Контролером ваших персональних даних є {n}, IČO {id}, адреса: {a} («RISHUP»). Контакт: {e}."],["Які дані ми обробляємо","Ім’я, email і повідомлення з контактної форми та обраний вами план."],["Мета та правова підстава","Опрацювання вашої заявки. Правова підстава: ваша згода (ст. 6(1)(a) GDPR) та дії на ваш запит до укладення договору (ст. 6(1)(b))."],["Строк зберігання","Не довше 12 місяців після останнього контакту. Якщо укладено договір, зберігаємо дані стільки, скільки вимагає закон, наприклад для бухгалтерського обліку."],["Одержувачі","Постачальники email і хостингу як обробники. Ми не продаємо дані. Передаємо їх за межі ЄЕЗ лише із належними гарантіями, наприклад стандартними договірними положеннями."],["Ваші права","Ви маєте право на доступ, виправлення, видалення, обмеження обробки та перенесення даних і можете заперечити проти обробки. Згоду можна відкликати будь-коли на {e}. Скаргу можна подати до Управління із захисту персональних даних Чехії (uoou.gov.cz)."]]},
+cook:{t:"Політика cookies",b:[["Що таке cookies","Cookies — це невеликі файли або схожі записи у сховищі браузера, які сайт зберігає на вашому пристрої."],["Що ми зберігаємо зараз","rishup-consent запам’ятовує ваш вибір щодо cookies. Він потрібен для роботи сайту за вашими налаштуваннями, тому згоди не потребує. Обрану мову ми не зберігаємо."],["Аналітика та маркетинг","Зараз ми не використовуємо аналітичні чи маркетингові cookies. Якщо додамо інструменти на кшталт Meta Pixel чи Google Analytics, вони завантажаться лише після вашої згоди. Це відповідає § 89(3) закону Чехії № 127/2005 Зб. та GDPR."],["Ваш вибір","Змінити чи відкликати вибір можна будь-коли через «Налаштування cookies» у футері або видаливши cookies у браузері."]]},
+terms:{t:"Умови надання послуг",b:[["Сфера дії","Ці умови стосуються цього сайту та послуг із ведення реклами («Послуги»), які надає {n}."],["Послуги","Ми налаштовуємо, ведемо й оптимізуємо рекламні кампанії в Meta Ads (Facebook та Instagram). Обсяг залежить від обраного плану: Start, Growth або Premium."],["Ціни та оплата","Ціни вказано на місяць у чеських кронах (Kč). ПДВ додається за потреби. Рекламний бюджет не входить у ціну: ви сплачуєте його безпосередньо Meta."],["Договір","Договір укладається, коли ми письмово підтверджуємо вашу заявку. Строк повідомлення про припинення співпраці визначено в договорі."],["Без гарантії результату","Ми не гарантуємо конкретних результатів, як-от продажі, ліди чи витрати. Вони залежать від вашої пропозиції, ринку, бюджету та правил Meta, які можуть змінюватися."],["Ваша участь","Ви надаєте доступи, матеріали й достовірну інформацію та дотримуєтесь рекламних політик Meta і чинного законодавства."],["Рішення Meta","Meta може відхиляти оголошення чи обмежувати акаунти за власними правилами. Ми не відповідаємо за ці рішення, але допомагаємо їх вирішувати."],["Скарги та спори","Скарги надсилайте на {e}. Ми відповімо протягом 30 днів. Споживачі зберігають законні права та можуть звернутися до позасудового врегулювання через Чеську торговельну інспекцію (coi.gov.cz). Застосовується право Чехії."]]},
+legal:{t:"Правова інформація",b:[["Постачальник","{n}"],["IČO","{id}"],["ІПН ПДВ (DIČ)","{vat}"],["Юридична адреса","{a}"],["Запис у реєстрі","{reg}"],["Email","{e}"]]}}};
+var cur=null,$=function(i){return document.getElementById(i)},dlg=$("dlg"),ck=$("ck"),ckp=$("ckp"),ckc=$("ckc"),ckA=$("ckA"),ckM=$("ckM");
+function fill(t){return t.replace(/\{(\w+)\}/g,function(m,k){return CO[k]||m})}
+function rdoc(){var d=D[L][cur];$("dt").textContent=d.t;$("db").innerHTML=d.b.map(function(x){return"<h4>"+x[0]+"</h4><p>"+fill(x[1])+"</p>"}).join("")}
+document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){cur=b.dataset.d;rdoc();dlg.showModal();$("db").scrollTop=0;if(lenis)lenis.stop()}});
+$("dx").onclick=function(){dlg.close()};
+dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
+dlg.onclose=function(){cur=null;if(lenis)lenis.start()};
+function gc(){try{return JSON.parse(localStorage.getItem("rishup-consent"))}catch(e){return null}}
+function save(a,m){try{localStorage.setItem("rishup-consent",JSON.stringify({a:a,m:m}))}catch(e){}ck.hidden=true}
+function lab(){ckc.textContent=T[L][ckc.dataset.i]}
+function openCk(p){var c=gc()||{};ckA.checked=!!c.a;ckM.checked=!!c.m;ckp.hidden=!p;ckc.dataset.i=p?"ck_save":"ck_cus";lab();ck.hidden=false}
+$("ckr").onclick=function(){save(false,false)};
+$("cka").onclick=function(){save(true,true)};
+ckc.onclick=function(){if(ckp.hidden){ckp.hidden=false;ckc.dataset.i="ck_save";lab()}else save(ckA.checked,ckM.checked)};
+$("cks").onclick=function(){openCk(true)};
+var _sl=setLang;setLang=function(l){_sl(l);lab();$("fco").textContent=fill("{n}, IČO {id}");if(cur&&dlg.open)rdoc()};
+setLang(L);
+if(!gc())openCk(false);
+</script>
+
+<script>
+(function(){var vis=document.querySelector(".vis");if(!vis||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var key={l:"pl",s:"ps",f:"pf"},slots=[[42,4],[58,14],[28,30],[58,30],[16,62],[50,80]],last=-1;
+function pop(){var s;do{s=Math.floor(Math.random()*slots.length)}while(s===last);last=s;
+var r=Math.random(),k=r<.35?"l":r<.6?"s":"f",a=k==="f"?1+Math.floor(Math.random()*4):1,d=document.createElement("div");
+d.className="pop "+k;d.style.left=slots[s][0]+"%";d.style.top=slots[s][1]+"%";
+d.innerHTML="<b>+"+a+"</b><span>"+T[L][key[k]]+"</span>";vis.appendChild(d);
+d.addEventListener("animationend",function(){d.remove()});
+}
+setTimeout(function(){pop();setInterval(function(){if(!document.hidden)pop()},2000)},1500)})();
+</script>
+</body>
+</html>
